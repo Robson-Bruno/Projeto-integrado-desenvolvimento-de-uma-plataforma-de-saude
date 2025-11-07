@@ -20,6 +20,11 @@ O objetivo é aplicar conceitos de **programação**, **lógica booleana**, **es
 
 ---
 
+🖼️ Print demonstrativo:
+![Demonstração do Sistema](static/images/print_do_projeto.gif)
+
+---
+
 ## 🧩 Estrutura de Pastas
 
 **Generated:** 04/11/2025, 20:59:34
