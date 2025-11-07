@@ -23,7 +23,7 @@ O objetivo é aplicar conceitos de **programação**, **lógica booleana**, **es
 ## 🧩 Estrutura de Pastas
 
 **Generated:** 04/11/2025, 20:59:34
-**Root Path:** `c:\Users\robso\OneDrive\Área de Trabalho\Desenvolvimento de uma Plataforma de Saúde`
+**Root Path:** `Em meus arquivos`
 
 ```
 ├── 📁 static
