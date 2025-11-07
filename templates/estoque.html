@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Controle de Estoque - Clínica Vida+{% endblock %}
+
+{% block content %}
+<div class="grid-container">
+  <!-- Seção para Adicionar Item ao Estoque -->
+  <section class="card">
+    <h2>Adicionar/Atualizar Item</h2>
+    <form action="{{ url_for('adicionar_estoque') }}" method="post">
+      <div class="form-group">
+        <label for="item">Nome do Item:</label>
+        <input type="text" id="item" name="item" required />
+      </div>
+      <div class="form-group">
+        <label for="quantidade">Quantidade a Adicionar:</label>
+        <input type="number" id="quantidade" name="quantidade" min="1" required />
+      </div>
+      <button type="submit">Adicionar ao Estoque</button>
+    </form>
+  </section>
+
+  <!-- Seção da Lista de Itens em Estoque -->
+  <section class="card full-width">
+    <h2>Itens em Estoque</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Quantidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for produto in estoque|sort(attribute='item') %}
+        <tr>
+          <td>{{ produto.item }}</td>
+          <td>{{ produto.quantidade }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">Nenhum item em estoque.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

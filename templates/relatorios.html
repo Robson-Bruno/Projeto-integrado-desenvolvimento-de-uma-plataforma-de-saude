@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Relatórios Administrativos - Clínica Vida+{% endblock %}
+
+{% block content %}
+<div class="card full-width">
+  <div class="table-header">
+    <h2>Relatório Mensal</h2>
+    <form action="{{ url_for('relatorios') }}" method="post" class="search-form">
+      <label for="mes_relatorio" style="margin-right: 10px; align-self: center;">Selecione o Mês:</label>
+      <input type="month" id="mes_relatorio" name="mes_relatorio" value="{{ mes_selecionado }}">
+      <button type="submit">Gerar</button>
+    </form>
+  </div>
+</div>
+
+<div class="card full-width">
+  <h3>Resumo de Atividades para: <strong>{{ mes_legivel }}</strong></h3>
+</div>
+
+<div class="grid-container report-grid">
+  <div class="card report-card">
+    <h4>Novos Pacientes</h4>
+    <p class="report-number">{{ total_novos_pacientes }}</p>
+    <small>Pacientes cadastrados no mês.</small>
+  </div>
+  <div class="card report-card">
+    <h4>Atendimentos Realizados</h4>
+    <p class="report-number">{{ total_atendimentos }}</p>
+    <small>Registros de evolução de pacientes.</small>
+  </div>
+  <div class="card report-card">
+    <h4>Consultas Agendadas</h4>
+    <p class="report-number">{{ total_agendamentos }}</p>
+    <small>Agendamentos de consulta no período.</small>
+  </div>
+  <div class="card report-card">
+    <h4>Exames Solicitados</h4>
+    <p class="report-number">{{ total_exames }}</p>
+    <small>Novos exames solicitados no mês.</small>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %} {% block title %}Detalhes de {{ paciente.nome }}{%
+endblock %} {% block content %}
+<div class="card full-width">
+  <a href="{{ url_for('index') }}" class="back-link" style="float: right"
+    >&larr; Voltar para a lista</a
+  >
+  <h2>Histórico do Paciente: {{ paciente.nome }}</h2>
+  <p>
+    <strong>Idade:</strong> {{ paciente.idade }} anos |
+    <strong>Telefone:</strong> {{ paciente.telefone }}
+  </p>
+</div>
+
+<div class="grid-container">
+  <!-- Seção para Registrar Novo Atendimento -->
+  <section class="card">
+    <h3>Registrar Novo Atendimento</h3>
+    <form
+      action="{{ url_for('registrar_atendimento', paciente_id=paciente.id) }}"
+      method="post"
+    >
+      <div class="form-group">
+        <label for="data_atendimento">Data do Atendimento:</label>
+        <input
+          type="date"
+          id="data_atendimento"
+          name="data_atendimento"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="medico_id">Médico Responsável:</label>
+        <select id="medico_id" name="medico_id" required>
+          <option value="" disabled selected>Selecione um médico</option>
+          {% for m in medicos %}
+          <option value="{{ m.id }}">{{ m.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="anotacoes_evolucao">Anotações de Evolução:</label>
+        <textarea
+          id="anotacoes_evolucao"
+          name="anotacoes_evolucao"
+          rows="5"
+          required
+          placeholder="Descreva o estado do paciente, diagnóstico, prescrições, etc."
+        ></textarea>
+      </div>
+      <button type="submit">Salvar Atendimento</button>
+    </form>
+  </section>
+
+  <!-- Seção do Histórico de Atendimentos -->
+  <section class="card">
+    <h3>Histórico de Evolução</h3>
+    {% if historico %} {% for atendimento in historico %}
+    <div class="history-entry">
+      <p>
+        <strong>Data:</strong> {{ atendimento.data_atendimento|replace('-', '/')
+        }}<br />
+        <strong>Médico:</strong> {{ medicos_map.get(atendimento.medico_id,
+        'N/A') }}
+      </p>
+      <blockquote>{{ atendimento.anotacoes_evolucao|nl2br }}</blockquote>
+    </div>
+    {% endfor %} {% else %}
+    <p>Nenhum atendimento registrado para este paciente.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

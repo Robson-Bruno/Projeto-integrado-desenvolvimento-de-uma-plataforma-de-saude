@@ -1,0 +1,72 @@
+{% extends "base.html" %} {% block title %}Controle de Exames - Clínica Vida+{%
+endblock %} {% block content %}
+<div class="grid-container">
+  <!-- Seção para Solicitar Exame -->
+  <section class="card">
+    <h2>Solicitar Novo Exame</h2>
+    <form action="{{ url_for('solicitar_exame') }}" method="post">
+      <div class="form-group">
+        <label for="paciente_id">Paciente:</label>
+        <select id="paciente_id" name="paciente_id" required>
+          <option value="" disabled selected>Selecione um paciente</option>
+          {% for p in pacientes %}
+          <option value="{{ p.id }}">{{ p.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="medico_id">Médico Solicitante:</label>
+        <select id="medico_id" name="medico_id" required>
+          <option value="" disabled selected>Selecione um médico</option>
+          {% for m in medicos %}
+          <option value="{{ m.id }}">{{ m.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tipo_exame">Tipo de Exame:</label>
+        <input type="text" id="tipo_exame" name="tipo_exame" required />
+      </div>
+      <!-- Para simplificar, não adicionaremos controle de horário para exames,
+           mas a lógica seria idêntica à da página de agendamentos.
+           A data do exame será a data da solicitação.
+           Um campo de status mais complexo poderia ser implementado no futuro
+           para controlar "Agendado", "Realizado", etc. -->
+      </div>
+      <button type="submit">Solicitar Exame</button>
+    </form>
+  </section>
+
+  <!-- Seção da Lista de Exames -->
+  <section class="card full-width">
+    <h2>Exames Solicitados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Paciente</th>
+          <th>Médico Solicitante</th>
+          <th>Tipo de Exame</th>
+          <th>Data da Solicitação</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for exame in exames|sort(attribute='data_solicitacao', reverse=True)
+        %}
+        <tr>
+          <td>{{ pacientes_map.get(exame.paciente_id, 'N/A') }}</td>
+          <td>{{ medicos_map.get(exame.medico_id, 'N/A') }}</td>
+          <td>{{ exame.tipo_exame }}</td>
+          <td>{{ exame.data_solicitacao|replace('-', '/') }}</td>
+          <td>{{ exame.status }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5">Nenhum exame solicitado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

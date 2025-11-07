@@ -1,0 +1,89 @@
+{% extends "base.html" %} {% block title %}Pacientes - Clínica Vida+{% endblock
+%} {% block content %}
+<div class="grid-container">
+  <!-- Seção de Cadastro -->
+  <section class="card">
+    <h2>Cadastrar Novo Paciente</h2>
+    <form action="{{ url_for('cadastrar') }}" method="post">
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+      <div class="form-group">
+        <label for="idade">Idade:</label>
+        <input type="number" id="idade" name="idade" required />
+      </div>
+      <div class="form-group">
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" required />
+      </div>
+      <button type="submit">Cadastrar</button>
+    </form>
+  </section>
+
+  <!-- Seção de Estatísticas -->
+  <section class="card">
+    {% if not termo_busca %}
+    <h2>Estatísticas</h2>
+    <p><strong>Total de Pacientes:</strong> {{ total }}</p>
+    {% for p in mais_novos %}
+    <p>
+      <strong>Paciente mais novo:</strong> {{ p.nome }} ({{ p.idade }} anos)
+    </p>
+    {% endfor %} {% for p in mais_velhos %}
+    <p>
+      <strong>Paciente mais velho:</strong> {{ p.nome }} ({{ p.idade }} anos)
+    </p>
+    {% endfor %} {% else %}
+    <h2>Resultado da Busca</h2>
+    <p>Buscando por: <strong>"{{ termo_busca }}"</strong></p>
+    <p>Pacientes encontrados: <strong>{{ total }}</strong></p>
+    <a href="{{ url_for('index') }}" class="back-link">Limpar busca</a>
+    {% endif %}
+  </section>
+</div>
+
+<!-- Seção da Lista de Pacientes (agora separada) -->
+<div>
+  <section class="card">
+    <div class="table-header">
+      <h2>Lista de Pacientes</h2>
+      <form action="{{ url_for('buscar') }}" method="get" class="search-form">
+        <input
+          type="search"
+          name="termo"
+          placeholder="Buscar por nome..."
+          value="{{ termo_busca or '' }}"
+        /><button type="submit">🔍 Buscar</button>
+      </form>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Telefone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loop para exibir cada paciente da lista -->
+        {% for paciente in pacientes %}
+        <tr>
+          <td>
+            <a href="{{ url_for('paciente_detalhe', paciente_id=paciente.id) }}"
+              >{{ paciente.nome }}</a
+            >
+          </td>
+          <td>{{ paciente.idade }}</td>
+          <td>{{ paciente.telefone }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3">Nenhum paciente cadastrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

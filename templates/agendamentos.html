@@ -1,0 +1,119 @@
+{% extends "base.html" %} {% block title %}Agendamentos - Clínica Vida+{%
+endblock %} {% block content %}
+<div class="grid-container">
+  <!-- Seção de Cadastro de Agendamento -->
+  <section class="card">
+    <h2>Novo Agendamento</h2>
+    <form action="{{ url_for('agendar') }}" method="post">
+      <div class="form-group">
+        <label for="paciente_id">Paciente:</label>
+        <select id="paciente_id" name="paciente_id" required>
+          <option value="" disabled selected>Selecione um paciente</option>
+          {% for p in pacientes %}
+          <option value="{{ p.id }}">{{ p.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="medico_id">Médico:</label>
+        <select id="medico_id" name="medico_id" required>
+          <option value="" disabled selected>Selecione um médico</option>
+          {% for m in medicos %}
+          <option value="{{ m.id }}">{{ m.nome }} ({{m.especialidade}})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="data">Data:</label>
+        <input type="date" id="data" name="data" required />
+      </div>
+      <div class="form-group">
+        <label for="hora">Hora:</label>
+        <select id="hora" name="hora" required>
+          <option value="" disabled selected>
+            Selecione o médico e a data primeiro
+          </option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="especialidade">Especialidade:</label>
+        <input type="text" id="especialidade" name="especialidade" required />
+      </div>
+      <button type="submit">Agendar</button>
+    </form>
+  </section>
+
+  <!-- Seção da Lista de Agendamentos -->
+  <section class="card full-width">
+    <h2>Próximos Agendamentos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Paciente</th>
+          <th>Médico</th>
+          <th>Data</th>
+          <th>Hora</th>
+          <th>Especialidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agendamento in agendamentos|sort(attribute='data') %}
+        <tr>
+          <td>{{ pacientes_map.get(agendamento.paciente_id, 'N/A') }}</td>
+          <td>{{ medicos_map.get(agendamento.medico_id, 'N/A') }}</td>
+          <td>{{ agendamento.data|replace('-', '/') }}</td>
+          <td>{{ agendamento.hora }}</td>
+          <td>{{ agendamento.especialidade }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5">Nenhum agendamento encontrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+  // Seleciona os elementos do formulário
+  const medicoSelect = document.getElementById("medico_id");
+  const dataInput = document.getElementById("data");
+  const horaSelect = document.getElementById("hora");
+
+  // Função para buscar e popular os horários
+  async function buscarHorarios() {
+    const medicoId = medicoSelect.value;
+    const data = dataInput.value;
+
+    // Só busca se ambos os campos estiverem preenchidos
+    if (medicoId && data) {
+      horaSelect.innerHTML = '<option value="">Carregando...</option>'; // Feedback para o usuário
+      try {
+        const response = await fetch(
+          `/api/horarios_disponiveis/${medicoId}/${data}`
+        );
+        const horarios = await response.json();
+
+        horaSelect.innerHTML = ""; // Limpa as opções anteriores
+        if (horarios.length > 0) {
+          horarios.forEach((hora) => {
+            horaSelect.innerHTML += `<option value="${hora}">${hora}</option>`;
+          });
+        } else {
+          horaSelect.innerHTML =
+            '<option value="" disabled>Nenhum horário disponível</option>';
+        }
+      } catch (error) {
+        console.error("Erro ao buscar horários:", error);
+        horaSelect.innerHTML =
+          '<option value="" disabled>Erro ao carregar horários</option>';
+      }
+    }
+  }
+
+  // Adiciona os "escutadores" de eventos para chamar a função quando os campos mudarem
+  medicoSelect.addEventListener("change", buscarHorarios);
+  dataInput.addEventListener("change", buscarHorarios);
+</script>
+{% endblock %}

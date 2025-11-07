@@ -1,0 +1,57 @@
+{% extends "base.html" %} {% block title %}Cadastro de Médicos - Clínica Vida+{%
+endblock %} {% block content %}
+<div class="grid-container">
+  <!-- Seção de Cadastro de Médico -->
+  <section class="card">
+    <h2>Cadastrar Novo Médico</h2>
+    <form action="{{ url_for('cadastrar_medico') }}" method="post">
+      <div class="form-group">
+        <label for="nome">Nome do Médico:</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+      <div class="form-group">
+        <label for="especialidade">Especialidade:</label>
+        <input type="text" id="especialidade" name="especialidade" required />
+      </div>
+      <div class="form-group">
+        <label for="crm">CRM:</label>
+        <input
+          type="text"
+          id="crm"
+          name="crm"
+          placeholder="Ex: UF 12345"
+          required
+        />
+      </div>
+      <button type="submit">Cadastrar Médico</button>
+    </form>
+  </section>
+
+  <!-- Seção da Lista de Médicos -->
+  <section class="card full-width">
+    <h2>Médicos Cadastrados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Especialidade</th>
+          <th>CRM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for medico in medicos|sort(attribute='nome') %}
+        <tr>
+          <td>{{ medico.nome }}</td>
+          <td>{{ medico.especialidade }}</td>
+          <td>{{ medico.crm }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3">Nenhum médico cadastrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}
